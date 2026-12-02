@@ -26,3 +26,11 @@ run("state.actuals[month][finance[0].id].actual=0;");assert.equal(run('result(fi
 run("finance[0].unit='unconfigured';");assert.equal(run('result(finance[0])'),null);assert.equal(run("statTeam('Finance').count"),5);
 for(const value of [null,undefined,'',' ', 'invalid',Infinity]){context.invalidActual=value;run('state.actuals[month][finance[0].id].actual=invalidActual');assert.equal(run("statTeam('Finance').count"),4);}
 console.log('PASS: binary target achievement, Finance 3/5 = 60% with 5/5 updated, exact boundaries, monthly overrides, lower targets, real zero and unconfigured reporting.');
+
+// N/A accounts for a KPI without awarding points or shrinking the denominator.
+run("for(const k of finance){k.unit='percent';k.target=90;k.direction='higher';}finance.forEach((k,i)=>state.actuals[month][k.id]=i<3?{actual:90,na:false}:{actual:null,na:true,note:'On leave'});");
+assert.equal(run("statTeam('Finance').score"),60);assert.equal(run("statTeam('Finance').count"),5);assert.equal(run("statTeam('Finance').na"),2);assert.equal(run('kpiStatus(finance[4])'),'N/A');assert.equal(run('displayActual(finance[4])'),'N/A');assert.equal(run('result(finance[4])'),0);
+run("state.actuals[month][finance[4].id].actual=1000;finance[4].direction='lower';");assert.equal(run('result(finance[4])'),0);
+run("state.actuals[month][finance[4].id].note='   ';");assert.equal(run("statTeam('Finance').count"),4);
+run("state.actuals[month][finance[4].id]={actual:90,na:false,note:''};finance[4].direction='higher';");assert.equal(run("statTeam('Finance').score"),80);assert.equal(run("statTeam('Finance').count"),5);assert.equal(run('kpiStatus(finance[4])'),'Achieved');
+console.log('PASS: N/A requires a reason, counts as updated, earns zero points, and numeric replacement restores normal scoring.');
