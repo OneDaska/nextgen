@@ -8,3 +8,5 @@ const select=dec.document.getElementById('nextgenThemeSelect');for(const o of se
 const rollover=setup('2026-12-31T23:59:59Z');rollover.setDate('2027-01-01T00:00:00Z');rollover.document.dispatchEvent(new rollover.window.Event('visibilitychange'));assert.equal(rollover.document.body.dataset.seasonalTheme,'standard');
 assert.ok(!source.includes('fetch('));const css=fs.readFileSync('public/nextgen-seasonal.css','utf8');assert.match(css,/prefers-reduced-motion/);assert.match(css,/@media print/);assert.match(css,/auth-locked/);
 console.log('PASS: December in Ghana, year rollover, manual themes, persisted preference, blocked storage, print and reduced-motion styling.');
+
+assert.equal(dec.document.querySelectorAll('.christmas-decor img').length,1);assert.equal(dec.document.querySelectorAll('.christmas-tree').length,1);assert.match(dec.document.getElementById('seasonalGreeting').textContent,/Merry Christmas/);
