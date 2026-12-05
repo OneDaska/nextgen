@@ -34,3 +34,5 @@ Janet and Lawrencia can use individually issued, high-entropy, one-use setup inv
 Members can remove their own mistakenly uploaded files or links from an active KPI in their assigned function. A confirmation precedes permanent removal. Database ownership and function-scope policies enforce removal. The backend accepts only single-ID deletion requests and returns IDs only.
 
 KPI updates support N/A with a required reason. A valid N/A counts toward reporting completion, earns zero achievement points and retains the fixed five-KPI denominator. Saving a numeric result clears N/A. Contributors use the scoped nextgen_launch_save_na RPC with the same session, function and version checks as numeric saves.
+
+Seasonal appearance defaults to Automatic: Christmas during December in Africa/Accra, Standard otherwise. Each device can choose Automatic, Christmas or Standard above the dashboard. This appearance preference is separate from shared KPI data. Decorations honour reduced-motion preferences and the seasonal banner is hidden for sign-in and printing.
